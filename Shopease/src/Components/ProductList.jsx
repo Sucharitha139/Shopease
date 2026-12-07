@@ -1,4 +1,5 @@
 import { Typography } from "@mui/material";
+import { useState } from "react";
 const productListData = [
   { name: "iPhone", category: "Electronics" },
   { name: "Samsung", category: "Electronics" },
@@ -14,11 +15,21 @@ const productListData = [
 ];
 
 function ProductList({ selectedCategory }) {
+  const [searchProduct, setsearchProduct] = useState(""); // State to hold the search query
   const filteredProducts = productListData.filter(
-    (product) => product.category === selectedCategory,
+    (product) =>
+      product.category === selectedCategory &&
+      product.name.toLowerCase().includes(searchProduct.toLowerCase()),
   );
+
   return (
     <>
+      <input
+        type="text"
+        placeholder="Search products..."
+        value={searchProduct}
+        onChange={(e) => setsearchProduct(e.target.value)}
+      />
       {!selectedCategory ? (
         <Typography>Select a category to view products</Typography>
       ) : filteredProducts.length === 0 ? (
@@ -33,4 +44,5 @@ function ProductList({ selectedCategory }) {
     </>
   );
 }
+
 export default ProductList;
